@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MassBalance Pro - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="massbalance_theme_1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            transition: background-color 150ms ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #459c5f; /* A slightly darker shade for hover */
+        }
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 bg-white border-r border-gray-200 flex flex-col">
+            <div class="h-16 flex items-center justify-center px-4 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-800">MassBalance Pro</h1>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="#" class="flex items-center px-4 py-2 text-gray-700 bg-gray-100 rounded-md">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                    <i data-lucide="book-text" class="w-5 h-5 mr-3"></i>
+                    Transactions
+                </a>
+                <a href="#" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5 mr-3"></i>
+                    Reports
+                </a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-end px-6">
+                <div class="flex items-center">
+                    <span class="mr-3 font-semibold text-gray-700">Brenda</span>
+                    <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left/Main Column -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Compliance Status -->
+                        <div class="card p-6 flex items-center bg-green-50 border-green-500">
+                            <i data-lucide="check-circle" class="w-10 h-10 text-green-600 mr-4"></i>
+                            <div>
+                                <h2 class="text-xl font-bold text-green-800">You are Audit-Ready!</h2>
+                                <p class="text-green-700">All your lots are in balance. Great job!</p>
+                            </div>
+                        </div>
+
+                        <!-- Actionable Alerts -->
+                        <div class="card">
+                            <div class="p-6 border-b">
+                                <h3 class="text-lg font-semibold flex items-center"><i data-lucide="alert-triangle" class="w-5 h-5 mr-2 text-yellow-500"></i> Actionable Alerts</h3>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-gray-500">No alerts at this time.</p>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card">
+                            <div class="p-6 border-b">
+                                <h3 class="text-lg font-semibold flex items-center"><i data-lucide="history" class="w-5 h-5 mr-2"></i> Recent Activity</h3>
+                            </div>
+                            <ul class="divide-y divide-gray-200">
+                                <li class="p-4 flex justify-between items-center">
+                                    <div>
+                                        <p class="font-medium">Added transaction for "Organic Apples"</p>
+                                        <p class="text-sm text-gray-500">500 lbs | Input</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">2 hours ago</span>
+                                </li>
+                                <li class="p-4 flex justify-between items-center">
+                                    <div>
+                                        <p class="font-medium">Generated Q2 Mass Balance Report</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">1 day ago</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Primary Actions -->
+                        <div class="space-y-4">
+                            <button class="btn-primary w-full text-lg font-semibold py-4 rounded-lg flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
+                                <i data-lucide="plus-circle" class="w-6 h-6 mr-2"></i> Add New Transaction
+                            </button>
+                            <button class="w-full text-lg font-semibold py-4 rounded-lg flex items-center justify-center bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors">
+                                <i data-lucide="file-text" class="w-6 h-6 mr-2"></i> Generate Report
+                            </button>
+                        </div>
+
+                        <!-- Quick Summary -->
+                        <div class="card">
+                            <div class="p-6 border-b">
+                                <h3 class="text-lg font-semibold flex items-center"><i data-lucide="bar-chart-horizontal" class="w-5 h-5 mr-2"></i> Quick Summary</h3>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Total Products Tracked</span>
+                                    <span class="font-bold text-lg">15</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Lots in Balance</span>
+                                    <span class="font-bold text-lg text-green-600">15</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Lots with Discrepancies</span>
+                                    <span class="font-bold text-lg text-red-600">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
